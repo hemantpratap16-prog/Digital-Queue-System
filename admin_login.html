@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | Digital Queue{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <span class="eyebrow">ADMINISTRATOR ACCESS</span><h1>Admin login</h1>
+  <form method="post">
+    <label for="username">Username</label><input id="username" name="username" autocomplete="username" required>
+    <label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required>
+    <button class="button" type="submit">Login to Dashboard</button>
+  </form>
+  <p class="muted small">Demo credentials are listed in the README. Change them before public deployment.</p>
+</section>
+{% endblock %}

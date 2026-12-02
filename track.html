@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Track Token | Digital Queue{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <span class="eyebrow">TOKEN STATUS</span>
+  <h1>Track your token</h1>
+  <p class="muted">Enter the token number you received when generating your token.</p>
+  <form method="post">
+    <label for="token_number">Token number</label>
+    <input id="token_number" name="token_number" placeholder="e.g. Q261202-001" required>
+    <button class="button" type="submit">Check Status</button>
+  </form>
+</section>
+{% endblock %}

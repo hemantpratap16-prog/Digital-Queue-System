@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Digital Queue{% endblock %}
+{% block content %}
+<div class="dashboard-heading">
+  <div><span class="eyebrow">QUEUE CONTROL</span><h1>Admin dashboard</h1><p class="muted">Welcome, {{ session.admin_username }}.</p></div>
+  <a class="button secondary compact" href="{{ url_for('admin_logout') }}">Logout</a>
+</div>
+<section class="stats">
+  <div class="stat"><span>Waiting</span><strong>{{ counts.waiting }}</strong></div>
+  <div class="stat"><span>In progress</span><strong>{{ counts.progress }}</strong></div>
+  <div class="stat"><span>Completed</span><strong>{{ counts.completed }}</strong></div>
+</section>
+<section class="panel">
+  <h2>Call next token</h2>
+  <form class="inline-form" method="post" action="{{ url_for('call_next') }}">
+    <select name="service_id">
+      <option value="all">All services</option>
+      {% for s in ['Administrative Office','Fee Counter','Library','Examination Cell'] %}
+      <option value="{{ loop.index }}">{{ s }}</option>
+      {% endfor %}
+    </select>
+    <button class="button" type="submit">Call Next</button>
+  </form>
+  <p class="muted small">Calling the next token completes the current in-progress token for the selected queue, then calls the next waiting token.</p>
+</section>
+<section class="panel">
+  <h2>Today's tokens</h2>
+  {% if tokens %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Token</th><th>Student</th><th>Service</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>{% for t in tokens %}
+    <tr>
+      <td><strong>{{ t.token_number }}</strong></td><td>{{ t.student_name }}</td><td>{{ t.service_name }}</td>
+      <td><span class="status-pill {{ t.status|lower|replace(' ', '-') }}">{{ t.status }}</span></td>
+      <td>
+        {% if t.status not in ['Completed','Cancelled'] %}
+        <form method="post" action="{{ url_for('update_status', token_id=t.id) }}" class="action-form">
+          <select name="status" aria-label="Update status">
+            <option value="Completed">Complete</option><option value="Cancelled">Cancel</option><option value="Waiting">Set waiting</option>
+          </select><button class="button tiny" type="submit">Update</button>
+        </form>
+        {% else %}<span class="muted small">No action</span>{% endif %}
+      </td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="muted">No tokens have been generated today.</p>{% endif %}
+</section>
+{% endblock %}

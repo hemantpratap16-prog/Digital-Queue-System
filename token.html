@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Token Details | Digital Queue{% endblock %}
+{% block content %}
+{% if token %}
+<section class="panel narrow center">
+  <span class="eyebrow">YOUR DIGITAL TOKEN</span>
+  <h1 class="token-number">{{ token.token_number }}</h1>
+  <p class="muted">{{ token.student_name }} · {{ token.service_name }}</p>
+  <div class="status-pill {{ token.status|lower|replace(' ', '-') }}">{{ token.status }}</div>
+  {% if token.status in ['Waiting','In Progress'] %}
+    <p class="big-number">{% if token.status == 'In Progress' %}Now serving{% else %}{{ position }}{% endif %}</p>
+    <p class="muted">{% if token.status == 'In Progress' %}Your turn is in progress.{% else %}Approximate position in this service queue{% endif %}</p>
+  {% endif %}
+  <a class="button secondary" href="{{ url_for('track') }}">Track another token</a>
+</section>
+{% else %}
+<section class="panel narrow center">
+  <h1>Token not found</h1><p class="muted">Please check the token number and try again.</p>
+  <a class="button" href="{{ url_for('track') }}">Try Again</a>
+</section>
+{% endif %}
+{% endblock %}

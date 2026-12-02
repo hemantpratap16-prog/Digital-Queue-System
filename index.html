@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Generate Token | Digital Queue{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="eyebrow">SMART QUEUE · LESS WAIT · BETTER SERVICE</span>
+  <h1>Skip the physical line.<br><span>Take your turn digitally.</span></h1>
+  <p>Generate a virtual token and check your queue status from your device.</p>
+</section>
+<section class="panel form-panel">
+  <h2>Generate your token</h2>
+  <form method="post" action="{{ url_for('generate_token') }}">
+    <label for="student_name">Student name</label>
+    <input id="student_name" name="student_name" maxlength="60" placeholder="Enter your name" required>
+    <label for="service_id">Choose a college service</label>
+    <select id="service_id" name="service_id" required>
+      <option value="">Select a service</option>
+      {% for service in services %}<option value="{{ service.id }}">{{ service.name }}</option>{% endfor %}
+    </select>
+    <button class="button" type="submit">Generate Digital Token</button>
+  </form>
+  <p class="muted small">Your token number will be displayed after submission. Keep it safe to track your turn.</p>
+</section>
+<section class="feature-grid">
+  <article class="feature"><div class="feature-icon">01</div><h3>Get a token</h3><p>Choose a service and receive a unique token number.</p></article>
+  <article class="feature"><div class="feature-icon">02</div><h3>Track your place</h3><p>Look up your token to see its current status.</p></article>
+  <article class="feature"><div class="feature-icon">03</div><h3>Wait comfortably</h3><p>Stay informed without standing continuously in line.</p></article>
+</section>
+{% endblock %}
